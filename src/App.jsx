@@ -3,8 +3,10 @@ import BootSequence from './components/BootSequence';
 import Background3D from './components/Background3D';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import About from './components/About';
 import Projects from './components/Projects';
 import Stack from './components/Stack';
+import CodingProfiles from './components/CodingProfiles';
 import Records from './components/Records';
 import Contact from './components/Contact';
 import { ThemeProvider } from './context/ThemeContext';
@@ -22,8 +24,10 @@ function App() {
           <Background3D />
           <Navbar />
           <Hero />
+          <About />
           <Projects />
           <Stack />
+          <CodingProfiles />
           <Records />
           <Contact />
         </>

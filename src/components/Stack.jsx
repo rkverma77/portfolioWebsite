@@ -1,7 +1,35 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { personalDetails, skills } from '../data/portfolioData';
+import { skills } from '../data/portfolioData';
+import { 
+  SiCplusplus, SiC, SiPython, SiJavascript, SiReact, SiNextdotjs, 
+  SiTailwindcss, SiBootstrap, SiHtml5, SiCss, SiNodedotjs, 
+  SiExpress, SiMongodb, SiPostgresql, SiMysql, SiGithub, SiLinux, SiSocketdotio 
+} from 'react-icons/si';
+import { FaDatabase } from 'react-icons/fa';
+
+const iconMap = {
+  "C++": SiCplusplus,
+  "C": SiC,
+  "Python": SiPython,
+  "JavaScript": SiJavascript,
+  "SQL": FaDatabase,
+  "React.js": SiReact,
+  "Next.js": SiNextdotjs,
+  "Tailwind CSS": SiTailwindcss,
+  "Bootstrap": SiBootstrap,
+  "HTML": SiHtml5,
+  "CSS": SiCss,
+  "Node.js": SiNodedotjs,
+  "Express.js": SiExpress,
+  "WebSocket": SiSocketdotio,
+  "MongoDB": SiMongodb,
+  "PostgreSQL": SiPostgresql,
+  "MySQL": SiMysql,
+  "Git/GitHub": SiGithub,
+  "Linux": SiLinux
+};
 
 const Stack = () => {
   const categories = [...new Set(skills.map(s => s.category))];
@@ -20,32 +48,11 @@ const Stack = () => {
         </h2>
       </div>
 
-      <div ref={ref} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* About Column */}
-        <motion.div 
-          className="lg:col-span-1 glass-panel p-8"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: inView ? 1 : 0, x: inView ? 0 : -50 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <div className="font-mono text-sm text-copper mb-6 uppercase">
-            [ Operator Profile ]
-          </div>
-          <p className="font-body text-steel text-base leading-relaxed mb-4">
-            {personalDetails.about}
-          </p>
-          <p className="font-body text-steel text-base leading-relaxed">
-            I engineer scalable web applications and precise UI experiences, merging robust backend architecture with meticulous frontend design. My focus is on writing clean, efficient code that directly solves complex engineering problems.
-          </p>
-        </motion.div>
-
-        {/* Stack Grid */}
-        <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 w-full">
           {categories.map((category, idx) => (
             <motion.div 
               key={idx}
-              className="glass-panel p-6"
+              className="glass-panel p-6 flex flex-col h-full"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 30 }}
               transition={{ duration: 0.5, delay: idx * 0.15, ease: "easeOut" }}
@@ -54,17 +61,19 @@ const Stack = () => {
               <h4 className="font-mono text-sm text-signal mb-6 uppercase border-b border-steel/20 pb-2">
                 {category}
               </h4>
-              <div className="flex flex-wrap gap-2">
-                {skills.filter(s => s.category === category).map((skill, i) => (
-                  <span key={i} className="font-mono text-xs text-phosphor bg-white/5 px-3 py-1.5 rounded-md border border-white/10 hover:border-signal/50 hover:text-signal transition-colors cursor-default">
-                    {skill.name}
-                  </span>
-                ))}
+              <div className="flex flex-wrap gap-3">
+                {skills.filter(s => s.category === category).map((skill, i) => {
+                  const IconComponent = iconMap[skill.name];
+                  return (
+                    <span key={i} className="font-mono text-xs text-phosphor bg-white/5 px-3 py-2 rounded-md border border-white/10 hover:border-signal/50 hover:text-signal transition-colors cursor-default flex items-center gap-2">
+                      {IconComponent && <IconComponent size={14} />}
+                      {skill.name}
+                    </span>
+                  );
+                })}
               </div>
             </motion.div>
           ))}
-        </div>
-
       </div>
     </section>
   );

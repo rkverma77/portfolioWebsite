@@ -8,8 +8,8 @@ export const personalDetails = {
   socials: {
     linkedin: "https://www.linkedin.com/in/roshan-verma-367109282/",
     github: "https://github.com/rkverma77",
-    codeforces: "https://codeforces.com/profile/rkverma77",
-    leetcode: "https://leetcode.com/u/roshankv_cs_23/",
+    codeforces: "https://codeforces.com/profile/rk_verma",
+    leetcode: "https://leetcode.com/u/rk_verma/",
     codechef: "https://www.codechef.com/users/rkverma77"
   }
 };

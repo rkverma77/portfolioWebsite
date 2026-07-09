@@ -20,6 +20,7 @@ const Navbar = () => {
         </div>
         
         <div className="flex items-center gap-6">
+          <a href="#about" className="hover:text-signal transition-colors focus:outline-none">ABOUT</a>
           <a href="#work" className="hover:text-signal transition-colors focus:outline-none">WORK</a>
           <a href="#stack" className="hover:text-signal transition-colors focus:outline-none">STACK</a>
           <a href="#contact" className="hover:text-signal transition-colors focus:outline-none">CONTACT</a>

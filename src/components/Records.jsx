@@ -46,10 +46,10 @@ const Records = () => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+      <div className="flex justify-center">
         
-        {/* Left Column: Education & Certs */}
-        <div>
+        {/* Education & Certs */}
+        <div className="w-full max-w-4xl">
           <h3 className="font-mono text-xl text-phosphor mb-10 border-b border-steel/20 pb-4">
             [ Education & Certifications ]
           </h3>
@@ -69,23 +69,6 @@ const Records = () => {
                 title={cert} 
                 subtitle="Online Certification" 
                 index={index + education.length} 
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Right Column: Achievements */}
-        <div>
-          <h3 className="font-mono text-xl text-phosphor mb-10 border-b border-steel/20 pb-4">
-            [ Performance Logs ]
-          </h3>
-          <div className="relative">
-            {achievements.map((ach, index) => (
-              <TimelineItem 
-                key={`ach-${index}`} 
-                title={ach.title} 
-                subtitle={ach.description} 
-                index={index} 
               />
             ))}
           </div>

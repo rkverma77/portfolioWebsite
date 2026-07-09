@@ -4,7 +4,7 @@ import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { useTheme } from '../context/ThemeContext';
 
-const NODE_COUNT = 15;
+const NODE_COUNT = 80;
 
 function Constellation({ isDarkMode }) {
   const groupRef = useRef();
@@ -19,9 +19,9 @@ function Constellation({ isDarkMode }) {
     const pts = [];
     for (let i = 0; i < NODE_COUNT; i++) {
       pts.push(new THREE.Vector3(
-        (Math.random() - 0.5) * 8,
-        (Math.random() - 0.5) * 8,
-        (Math.random() - 0.5) * 4
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 12
       ));
     }
     return pts;
@@ -31,7 +31,7 @@ function Constellation({ isDarkMode }) {
     const lns = [];
     for (let i = 0; i < NODE_COUNT; i++) {
       for (let j = i + 1; j < NODE_COUNT; j++) {
-        if (nodes[i].distanceTo(nodes[j]) < 4) {
+        if (nodes[i].distanceTo(nodes[j]) < 2.5) {
           lns.push([nodes[i], nodes[j]]);
         }
       }
@@ -49,21 +49,26 @@ function Constellation({ isDarkMode }) {
       groupRef.current.position.x += (state.pointer.x * 0.3 - groupRef.current.position.x) * 0.05;
       groupRef.current.position.y += (state.pointer.y * 0.3 - groupRef.current.position.y) * 0.05;
 
-      // Scroll-driven motion
       const scrollY = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollProgress = maxScroll > 0 ? scrollY / maxScroll : 0;
-
-      // Rotate group on Z axis based on scroll
-      const targetRotationZ = scrollProgress * Math.PI;
-      groupRef.current.rotation.z += (targetRotationZ - groupRef.current.rotation.z) * 0.05;
-
-      // Dolly camera in and shift vertically based on scroll
-      const targetCameraZ = 5 - (scrollProgress * 2.5);
-      const targetCameraY = scrollProgress * -1.5;
       
-      state.camera.position.z += (targetCameraZ - state.camera.position.z) * 0.05;
-      state.camera.position.y += (targetCameraY - state.camera.position.y) * 0.05;
+      // WARP SPEED EFFECT
+      // 1. Shoot the camera deep into the constellation
+      const targetZ = Math.max(-5, 8 - (scrollY * 0.003));
+      state.camera.position.z += (targetZ - state.camera.position.z) * 0.1;
+      
+      // Reset Y and X position in case it was changed previously
+      state.camera.position.y += (0 - state.camera.position.y) * 0.1;
+      state.camera.rotation.x += (0 - state.camera.rotation.x) * 0.1;
+
+      if (groupRef.current) {
+        // 2. Spin the constellation rapidly based on scroll to create a tunnel effect
+        groupRef.current.rotation.z = -(scrollY * 0.002);
+        
+        // Keep ambient rotation
+        groupRef.current.rotation.y = (state.clock.elapsedTime * 0.05) + (scrollY * 0.0005);
+        groupRef.current.rotation.x = state.clock.elapsedTime * 0.02;
+      }
+      
       state.camera.lookAt(0, 0, 0);
     }
   });
@@ -119,8 +124,8 @@ const Background3D = () => {
   const { isDarkMode } = useTheme();
   
   return (
-    <div className="fixed inset-0 w-full h-full -z-10 pointer-events-auto bg-transparent">
-      <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 2]}>
+    <div className="fixed inset-0 w-full h-full -z-10 pointer-events-auto bg-void">
+      <Canvas camera={{ position: [0, 0, 8], fov: 50 }} dpr={[1, 2]}>
         <Constellation isDarkMode={isDarkMode} />
       </Canvas>
     </div>
