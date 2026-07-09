@@ -101,7 +101,7 @@ export const projects = [
       "Developed a high-performance AI chatbot interface using React and Vite, using the Gemini 2.5 Flash API with structured output for clean markdown/code responses."
     ],
     github: "https://github.com/rkverma77/geminiClone",
-    live: "https://gemini-clone-xi-sooty.vercel.app"
+    live: "https://gemini-clone-zeta-vert.vercel.app/"
   }
 ];
 
