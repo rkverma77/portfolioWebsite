@@ -51,22 +51,22 @@ function Constellation({ isDarkMode }) {
 
       const scrollY = window.scrollY;
       
-      // WARP SPEED EFFECT
-      // 1. Shoot the camera deep into the constellation
-      const targetZ = Math.max(-5, 8 - (scrollY * 0.003));
-      state.camera.position.z += (targetZ - state.camera.position.z) * 0.1;
+      // SUBTLE PARALLAX EFFECT (Less distracting)
+      // Gently move the camera up/down based on scroll
+      const targetY = -(scrollY * 0.001);
+      state.camera.position.y += (targetY - state.camera.position.y) * 0.1;
       
-      // Reset Y and X position in case it was changed previously
-      state.camera.position.y += (0 - state.camera.position.y) * 0.1;
-      state.camera.rotation.x += (0 - state.camera.rotation.x) * 0.1;
+      // Barely move Z for a tiny bit of depth
+      const targetZ = 8 - (scrollY * 0.0002);
+      state.camera.position.z += (targetZ - state.camera.position.z) * 0.1;
 
       if (groupRef.current) {
-        // 2. Spin the constellation rapidly based on scroll to create a tunnel effect
-        groupRef.current.rotation.z = -(scrollY * 0.002);
+        // Very subtle rotation based on scroll, no crazy spin
+        groupRef.current.rotation.z = -(scrollY * 0.0002);
         
         // Keep ambient rotation
-        groupRef.current.rotation.y = (state.clock.elapsedTime * 0.05) + (scrollY * 0.0005);
-        groupRef.current.rotation.x = state.clock.elapsedTime * 0.02;
+        groupRef.current.rotation.y = (state.clock.elapsedTime * 0.05);
+        groupRef.current.rotation.x = (state.clock.elapsedTime * 0.02);
       }
       
       state.camera.lookAt(0, 0, 0);
