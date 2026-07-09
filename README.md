@@ -1,16 +1,48 @@
-# React + Vite
+# Roshan Kumar Verma | System Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> An interactive, immersive web portfolio built with a futuristic "Mission Console" aesthetic, featuring dynamic 3D rendering and glassmorphism UI.
 
-Currently, two official plugins are available:
+🚀 **Live Demo:** [https://portfolio-website-ten-ivory-86.vercel.app/](https://portfolio-website-ten-ivory-86.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🌌 Core Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Interactive 3D Constellation:** A neural-net style interactive starfield background powered by Three.js and React Three Fiber. The camera dynamically responds to scroll events (Warp Speed effect) and cursor parallax.
+- **Dynamic Terminal HUD:** A sleek, fully functional command-line style interface that logs system initializations and boots up interactively.
+- **Algorithmic Profiles Showcase:** Custom 3D Holo-Cards pulling real-time maximum ratings and rankings from LeetCode (Knight), Codeforces (Specialist), and CodeChef (4-Star).
+- **Glassmorphism UI:** Frosted glass panels, ambient colored glows, and smooth blur effects using Tailwind CSS and Framer Motion.
+- **Theme Engine:** Fully integrated light/dark modes that smoothly transition global color tokens.
 
-## Expanding the Oxlint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Framework:** React 18 & Vite
+- **3D Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei`
+- **Styling:** Tailwind CSS (with custom color palettes)
+- **Animations:** Framer Motion
+- **Icons:** `react-icons`
+
+## ⚙️ Local Development
+
+Want to run this project on your local machine?
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/rkverma77/portfolioWebsite.git
+   cd portfolioWebsite
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:5173`.
+
+---
+*Engineered by Roshan Kumar Verma*
