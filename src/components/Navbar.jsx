@@ -19,11 +19,11 @@ const Navbar = () => {
           <span className="tracking-widest">SYS.ACTIVE</span>
         </div>
         
-        <div className="flex items-center gap-6">
-          <a href="#about" className="hover:text-signal transition-colors focus:outline-none">ABOUT</a>
-          <a href="#work" className="hover:text-signal transition-colors focus:outline-none">WORK</a>
-          <a href="#stack" className="hover:text-signal transition-colors focus:outline-none">STACK</a>
-          <a href="#contact" className="hover:text-signal transition-colors focus:outline-none">CONTACT</a>
+        <div className="flex items-center gap-3 sm:gap-6">
+          <a href="#about" className="hidden sm:block hover:text-signal transition-colors focus:outline-none">ABOUT</a>
+          <a href="#work" className="hidden sm:block hover:text-signal transition-colors focus:outline-none">WORK</a>
+          <a href="#stack" className="hidden sm:block hover:text-signal transition-colors focus:outline-none">STACK</a>
+          <a href="#contact" className="hidden sm:block hover:text-signal transition-colors focus:outline-none">CONTACT</a>
           
           <button 
             onClick={toggleTheme}

@@ -133,7 +133,7 @@ const Hero = () => {
         </div>
 
         {/* Right Column: Terminal HUD */}
-        <div className="hidden lg:flex w-full h-full justify-end items-center mt-12 lg:mt-0">
+        <div className="flex w-full h-full justify-center lg:justify-end items-center mt-12 lg:mt-0">
           <TerminalHUD />
         </div>
         
