@@ -1,0 +1,46 @@
+.App {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.background-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  background-image: radial-gradient(var(--text-muted) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.15;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+.background-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(96, 165, 250, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(125, 211, 252, 0.08), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.05), transparent 40%);
+  animation: pulse-glow 15s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+body.light-theme .background-glow {
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.08), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.05), transparent 40%);
+}

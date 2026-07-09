@@ -1,0 +1,130 @@
+import React, { useRef, useMemo, useState, useEffect } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Line } from '@react-three/drei';
+import * as THREE from 'three';
+import { useTheme } from '../context/ThemeContext';
+
+const NODE_COUNT = 15;
+
+function Constellation({ isDarkMode }) {
+  const groupRef = useRef();
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mediaQuery.matches);
+  }, []);
+  
+  const nodes = useMemo(() => {
+    const pts = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      pts.push(new THREE.Vector3(
+        (Math.random() - 0.5) * 8,
+        (Math.random() - 0.5) * 8,
+        (Math.random() - 0.5) * 4
+      ));
+    }
+    return pts;
+  }, []);
+
+  const lines = useMemo(() => {
+    const lns = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      for (let j = i + 1; j < NODE_COUNT; j++) {
+        if (nodes[i].distanceTo(nodes[j]) < 4) {
+          lns.push([nodes[i], nodes[j]]);
+        }
+      }
+    }
+    return lns;
+  }, [nodes]);
+
+  useFrame((state, delta) => {
+    if (groupRef.current && !reducedMotion) {
+      // Extremely slow autonomous orbit
+      groupRef.current.rotation.y += delta * 0.01;
+      groupRef.current.rotation.x += delta * 0.005;
+      
+      // Subtle parallax offset driven by pointer
+      groupRef.current.position.x += (state.pointer.x * 0.3 - groupRef.current.position.x) * 0.05;
+      groupRef.current.position.y += (state.pointer.y * 0.3 - groupRef.current.position.y) * 0.05;
+
+      // Scroll-driven motion
+      const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollProgress = maxScroll > 0 ? scrollY / maxScroll : 0;
+
+      // Rotate group on Z axis based on scroll
+      const targetRotationZ = scrollProgress * Math.PI;
+      groupRef.current.rotation.z += (targetRotationZ - groupRef.current.rotation.z) * 0.05;
+
+      // Dolly camera in and shift vertically based on scroll
+      const targetCameraZ = 5 - (scrollProgress * 2.5);
+      const targetCameraY = scrollProgress * -1.5;
+      
+      state.camera.position.z += (targetCameraZ - state.camera.position.z) * 0.05;
+      state.camera.position.y += (targetCameraY - state.camera.position.y) * 0.05;
+      state.camera.lookAt(0, 0, 0);
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      {lines.map((pts, i) => (
+        <Line 
+          key={`line-${i}`} 
+          points={pts} 
+          color={isDarkMode ? "#4FD8E8" : "#0EA5E9"} 
+          opacity={0.15} 
+          transparent 
+          lineWidth={0.5} 
+        />
+      ))}
+      {nodes.map((pos, i) => (
+        <Node key={`node-${i}`} position={pos} index={i} isDarkMode={isDarkMode} />
+      ))}
+    </group>
+  );
+}
+
+function Node({ position, index, isDarkMode }) {
+  const [hovered, setHovered] = useState(false);
+  
+  return (
+    <group position={position}>
+      <mesh 
+        onPointerOver={() => setHovered(true)} 
+        onPointerOut={() => setHovered(false)}
+      >
+        <icosahedronGeometry args={[0.08, 0]} />
+        <meshBasicMaterial 
+          color={hovered ? (isDarkMode ? '#C97D4E' : '#EA580C') : (isDarkMode ? '#5B6572' : '#64748B')} 
+          wireframe={true} 
+        />
+      </mesh>
+      
+      {/* Node Label appears on hover */}
+      {hovered && (
+        <mesh position={[0.2, 0.2, 0]}>
+          <planeGeometry args={[0, 0]} />
+          <meshBasicMaterial transparent opacity={0} />
+          {/* HTML overlay for label */}
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+const Background3D = () => {
+  const { isDarkMode } = useTheme();
+  
+  return (
+    <div className="fixed inset-0 w-full h-full -z-10 pointer-events-auto bg-transparent">
+      <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 2]}>
+        <Constellation isDarkMode={isDarkMode} />
+      </Canvas>
+    </div>
+  );
+};
+
+export default Background3D;

@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 19% 5%; /* #0B0D10 */
+    --foreground: 210 20% 98%;
+
+    /* Mission Console Palette (RGB) */
+    --color-void: 11 13 16;       /* #0B0D10 */
+    --color-graphite: 26 29 36;   /* #1A1D24 */
+    --color-phosphor: 226 232 240; /* #E2E8F0 */
+    --color-steel: 91 101 114;    /* #5B6572 */
+    --color-signal: 79 216 232;   /* #4FD8E8 */
+    --color-copper: 201 125 78;   /* #C97D4E */
+    
+    --card: 216 18% 11%;
+    --card-foreground: 204 18% 92%;
+    
+    --popover: 216 18% 11%;
+    --popover-foreground: 204 18% 92%;
+    
+    --primary: 186 73% 61%; /* Signal Cyan: #4FD8E8 */
+    --primary-foreground: 216 19% 5%;
+    
+    --secondary: 22 55% 55%; /* Copper: #C97D4E */
+    --secondary-foreground: 204 18% 92%;
+    
+    --muted: 216 18% 11%; 
+    --muted-foreground: 214 11% 40%; /* Steel: #5B6572 */
+    
+    --accent: 186 73% 61%;
+    --accent-foreground: 216 19% 5%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 204 18% 92%;
+    
+    --border: 214 11% 40%; /* Steel: #5B6572 */
+    --input: 214 11% 40%;
+    --ring: 186 73% 61%; /* Signal Cyan */
+    
+    --radius: 2px;
+  }
+
+  body.light-theme {
+    --background: 216 20% 98%;
+    --foreground: 216 19% 5%;
+
+    --color-void: 248 250 252;     /* #F8FAFC */
+    --color-graphite: 255 255 255; /* #FFFFFF */
+    --color-phosphor: 15 23 42;    /* #0F172A */
+    --color-steel: 100 116 139;    /* #64748B */
+    --color-signal: 14 165 233;    /* #0EA5E9 */
+    --color-copper: 234 88 12;     /* #EA580C */
+    
+    --card: 204 18% 92%;
+    --card-foreground: 216 18% 11%;
+    --popover: 204 18% 92%;
+    --popover-foreground: 216 18% 11%;
+    --primary: 186 73% 40%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 22 55% 40%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 204 18% 92%;
+    --muted-foreground: 214 11% 40%;
+    --accent: 186 73% 40%;
+    --accent-foreground: 210 20% 98%;
+    --border: 214 11% 70%;
+    --input: 214 11% 70%;
+    --ring: 186 73% 40%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    @apply antialiased selection:bg-signal selection:text-void;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-graphite/40 backdrop-blur-xl border border-steel/20 rounded-3xl shadow-xl;
+  }
+  
+  .glass-pill {
+    @apply bg-graphite/40 backdrop-blur-xl border border-steel/20 rounded-full shadow-lg;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px -5px theme('colors.signal');
+  }
+
+  .glow-copper {
+    box-shadow: 0 0 20px -5px theme('colors.copper');
+  }
+}
